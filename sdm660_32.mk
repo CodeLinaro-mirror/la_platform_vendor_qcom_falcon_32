@@ -2,12 +2,15 @@ DEVICE_PACKAGE_OVERLAYS := device/qcom/sdm660_32/overlay
 TARGET_KERNEL_VERSION := 4.4
 BOARD_FRP_PARTITION_NAME := frp
 BOARD_HAVE_QCOM_FM := true
-TARGET_USES_QTIC := false # bring-up hack
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := true
+
+#QTIC flag
+-include $(QCPATH)/common/config/qtic-config.mk
+
 # Video codec configuration files
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
 PRODUCT_COPY_FILES += device/qcom/sdm660_32/media_profiles.xml:system/etc/media_profiles.xml \
-                      device/qcom/sdm660_32/media_codecs.xml:system/etc/media_codecs.xml
+                      device/qcom/sdm660_32/media_codecs.xml:system/etc/media_codecs.xml \
                       device/qcom/sdm660_32/media_codecs_performance.xml:system/etc/media_codecs_performance.xml
 endif #TARGET_ENABLE_QC_AV_ENHANCEMENTS
 
@@ -23,6 +26,14 @@ PRODUCT_BRAND := Android
 
 # default is nosdcard, S/W button enabled in resource
 PRODUCT_CHARACTERISTICS := nosdcard
+
+# When can normal compile this module,  need module owner enable below commands
+# font rendering engine feature switch
+-include $(QCPATH)/common/config/rendering-engine.mk
+ifneq (,$(strip $(wildcard $(PRODUCT_RENDERING_ENGINE_REVLIB))))
+    MULTI_LANG_ENGINE := REVERIE
+#    MULTI_LANG_ZAWGYI := REVERIE
+endif
 
 # Enable features in video HAL that can compile only on this platform
 TARGET_USES_MEDIA_EXTENSIONS := true
@@ -61,7 +72,8 @@ endif
 
 # WLAN driver configuration file
 PRODUCT_COPY_FILES += \
-    device/qcom/sdm660_32/WCNSS_qcom_cfg.ini:system/etc/wifi/WCNSS_qcom_cfg.ini
+    device/qcom/sdm660_32/WCNSS_qcom_cfg.ini:system/etc/wifi/WCNSS_qcom_cfg.ini \
+    device/qcom/sdm660_32/wifi_concurrency_cfg.txt:system/etc/wifi/wifi_concurrency_cfg.txt
 
 PRODUCT_PACKAGES += \
     wpa_supplicant_overlay.conf \
@@ -104,6 +116,11 @@ PRODUCT_SYSTEM_VERITY_PARTITION := /dev/block/bootdevice/by-name/system
 PRODUCT_PACKAGES += \
     fs_config_files
 
+# Add the overlay path
+PRODUCT_PACKAGE_OVERLAYS := $(QCPATH)/qrdplus/Extension/res \
+        $(QCPATH)/qrdplus/globalization/multi-language/res-overlay \
+        $(PRODUCT_PACKAGE_OVERLAYS)
+
 # Enable logdumpd service only for non-perf bootimage
 ifeq ($(findstring perf,$(KERNEL_DEFCONFIG)),)
     ifeq ($(TARGET_BUILD_VARIANT),user)
@@ -117,3 +134,12 @@ else
     PRODUCT_DEFAULT_PROPERTY_OVERRIDES+= \
         ro.logdumpd.enabled=0
 endif
+
+#A/B related packages
+PRODUCT_PACKAGES += update_engine \
+                    update_engine_client \
+                    update_verifier \
+                    bootctrl.sdm660 \
+                    brillo_update_payload
+#Boot control HAL test app
+PRODUCT_PACKAGES_DEBUG += bootctl
