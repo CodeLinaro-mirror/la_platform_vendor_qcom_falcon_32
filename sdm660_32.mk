@@ -18,6 +18,10 @@ PRODUCT_COPY_FILES += device/qcom/sdm660_32/whitelistedapps.xml:system/vendor/et
                       device/qcom/sdm660_32/gamedwhitelist.xml:system/vendor/etc/gamedwhitelist.xml \
                       device/qcom/sdm660_32/appboosts.xml:system/vendor/etc/appboosts.xml
 
+# Override heap growth limit due to high display density on device
+PRODUCT_PROPERTY_OVERRIDES += \
+    dalvik.vm.heapgrowthlimit=256m
+$(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 $(call inherit-product, device/qcom/common/common.mk)
 
 PRODUCT_NAME := sdm660_32
