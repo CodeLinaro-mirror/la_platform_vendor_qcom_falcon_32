@@ -109,8 +109,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     device/qcom/sdm660_32/init.qti.qseecomd.sh:system/bin/init.qti.qseecomd.sh
 
-# MSM IRQ Balancer configuration file
-PRODUCT_COPY_FILES += device/qcom/sdm660_32/msm_irqbalance.conf:system/vendor/etc/msm_irqbalance.conf
+# MSM IRQ Balancer configuration file for SDM630
+PRODUCT_COPY_FILES += device/qcom/sdm660_32/msm_irqbalance_sdm630.conf:system/vendor/etc/msm_irqbalance_sdm630.conf
 
 # dm-verity configuration
 PRODUCT_SUPPORTS_VERITY := true
