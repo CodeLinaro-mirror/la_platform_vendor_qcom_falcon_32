@@ -15,13 +15,6 @@ TARGET_CPU_ABI  := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
 TARGET_CPU_VARIANT := cortex-a53
 
-ifeq ($(TARGET_USES_AOSP), true)
-   TARGET_HW_DISK_ENCRYPTION := false
-else
-   #Enable HW based full disk encryption
-   TARGET_HW_DISK_ENCRYPTION := true
-endif
-
 TARGET_NO_BOOTLOADER := false
 BOOTLOADER_GCC_VERSION := arm-eabi-4.8
 TARGET_USES_UEFI := true
@@ -127,7 +120,7 @@ TARGET_COMPILE_WITH_MSM_KERNEL := true
 TARGET_PD_SERVICE_ENABLED := true
 
 #Enable HW based full disk encryption
-#TARGET_HW_DISK_ENCRYPTION := true
+TARGET_HW_DISK_ENCRYPTION := true
 
 TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
 
