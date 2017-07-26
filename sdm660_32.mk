@@ -1,9 +1,7 @@
 TARGET_USES_AOSP := true
 TARGET_USES_QCOM_BSP := false
 
-ifneq ($(TARGET_USES_AOSP),true)
-  DEVICE_PACKAGE_OVERLAYS := device/qcom/sdm660_32/overlay
-endif
+DEVICE_PACKAGE_OVERLAYS := device/qcom/sdm660_32/overlay
 
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
