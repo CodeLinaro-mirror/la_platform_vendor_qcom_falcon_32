@@ -22,7 +22,9 @@ DEVICE_PROVISIONED=1
 #
 ro.telephony.default_network=22,20
 
+debug.sf.enable_hwc_vds=1
 debug.sf.hw=1
+debug.sf.latch_unsignaled=1
 debug.gralloc.enable_fb_ubwc=1
 dalvik.vm.heapsize=36m
 dev.pm.dyn_samplingrate=1
@@ -186,3 +188,6 @@ ro.config.zram=true
 
 #set maximum supported adapter voltage
 persist.charger.max_voltage_mv=9000
+
+#Property to enable display default color mode
+vendor.display.enable_default_color_mode=true
