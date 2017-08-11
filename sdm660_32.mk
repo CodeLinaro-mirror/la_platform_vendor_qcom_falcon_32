@@ -57,6 +57,10 @@ PRODUCT_COPY_FILES += device/qcom/sdm660_32/whitelistedapps.xml:$(TARGET_COPY_OU
                       device/qcom/sdm660_32/gamedwhitelist.xml:$(TARGET_COPY_OUT_VENDOR)/etc/gamedwhitelist.xml \
                       device/qcom/sdm660_32/appboosts.xml:$(TARGET_COPY_OUT_VENDOR)/etc/appboosts.xml
 
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    video.disable.ubwc=1
+
 ifneq ($(TARGET_DISABLE_DASH), true)
     PRODUCT_BOOT_JARS += qcmediaplayer
 endif
