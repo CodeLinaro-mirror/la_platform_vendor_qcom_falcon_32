@@ -1,9 +1,7 @@
 TARGET_USES_AOSP := true
 TARGET_USES_QCOM_BSP := false
 
-ifneq ($(TARGET_USES_AOSP),true)
-  DEVICE_PACKAGE_OVERLAYS := device/qcom/sdm660_32/overlay
-endif
+DEVICE_PACKAGE_OVERLAYS := device/qcom/sdm660_32/overlay
 
 # Default vendor configuration.
 ifeq ($(ENABLE_VENDOR_IMAGE),)
@@ -57,6 +55,10 @@ PRODUCT_COPY_FILES += device/qcom/sdm660_32/whitelistedapps.xml:$(TARGET_COPY_OU
                       device/qcom/sdm660_32/gamedwhitelist.xml:$(TARGET_COPY_OUT_VENDOR)/etc/gamedwhitelist.xml \
                       device/qcom/sdm660_32/appboosts.xml:$(TARGET_COPY_OUT_VENDOR)/etc/appboosts.xml
 
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    video.disable.ubwc=1
+
 ifneq ($(TARGET_DISABLE_DASH), true)
     PRODUCT_BOOT_JARS += qcmediaplayer
 endif
@@ -93,6 +95,13 @@ TARGET_USES_MEDIA_EXTENSIONS := true
 
 # WLAN chipset
 WLAN_CHIPSET := qca_cld3
+
+#
+# system prop for opengles version
+#
+# 196610 is decimal for 0x30002 to report major/minor versions as 3/2
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.opengles.version=196610
 
 #Android EGL implementation
 PRODUCT_PACKAGES += libGLES_android
@@ -200,7 +209,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += frameworks/native/data/etc/android.software.midi.xml:system/etc/permissions/android.software.midi.xml
 
 # MSM IRQ Balancer configuration file
-PRODUCT_COPY_FILES += device/qcom/sdm660_32/msm_irqbalance.conf:$(TARGET_COPY_OUT_VENDOR)/etc/msm_irqbalance.conf
+PRODUCT_COPY_FILES += device/qcom/sdm660_32/msm_irqbalance_sdm630.conf:$(TARGET_COPY_OUT_VENDOR)/etc/msm_irqbalance_sdm630.conf
 
 # dm-verity configuration
 PRODUCT_SUPPORTS_VERITY := true
