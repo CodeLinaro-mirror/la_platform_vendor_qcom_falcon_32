@@ -131,6 +131,9 @@ PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
 # Sensor HAL conf file
 PRODUCT_COPY_FILES += \
     device/qcom/sdm660_32/sensors/hals.conf:vendor/etc/sensors/hals.conf
+# Exclude TOF sensor from InputManager
+PRODUCT_COPY_FILES += \
+    device/qcom/sdm660_32/excluded-input-devices.xml:system/etc/excluded-input-devices.xml
 
 # WLAN host driver
 ifneq ($(WLAN_CHIPSET),)
