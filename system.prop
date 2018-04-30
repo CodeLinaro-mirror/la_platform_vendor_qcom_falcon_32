@@ -46,7 +46,7 @@ mmp.enable.3g2=true
 media.aac_51_output_enabled=true
 mm.enable.smoothstreaming=true
 #codecs:(PARSER_)AAC AC3 AMR_NB AMR_WB ASF AVI DTS FLV 3GP 3G2 MKV MP2PS MP2TS MP3 OGG QCP WAV FLAC AIFF APE DSD
-mm.enable.qcom_parser=13631487
+vendor.mm.enable.qcom_parser=13631487
 persist.mm.enable.prefetch=true
 
 #property to enable narrow search range for video encoding
@@ -66,7 +66,6 @@ vidc.enc.dcvs.extra-buff-count=2
 # system props for the data modules
 #
 ro.use_data_netmgrd=true
-persist.data.netmgrd.qos.enable=true
 persist.data.mode=concurrent
 #system props for time-services
 persist.timed.enable=true
@@ -104,14 +103,6 @@ ro.bluetooth.wipower=true
 #
 
 #system prop for RmNet Data
-persist.rmnet.data.enable=true
-persist.data.wda.enable=true
-persist.data.df.dl_mode=5
-persist.data.df.ul_mode=5
-persist.data.df.agg.dl_pkt=10
-persist.data.df.agg.dl_size=4096
-persist.data.df.mux_count=8
-persist.data.df.iwlan_mux=9
 persist.data.df.dev_name=rmnet_usb0
 
 #
@@ -182,6 +173,3 @@ camera.aux.packagelist=org.codeaurora.snapcam
 
 #disable UBWC for camera
 persist.camera.preview.ubwc=0
-
-# Create zram disk
-ro.config.zram=true
