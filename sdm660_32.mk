@@ -252,3 +252,11 @@ PRODUCT_COPY_FILES += \
 #Enable keymaster Impl HAL Compilation
 PRODUCT_PACKAGES += android.hardware.keymaster@3.0-impl
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/system/vendor/lib/libril-qc-qmi-1.so
+
+
+###################################################################################
+# This is the End of target.mk file.
+# Now, Pickup other split product.mk files:
+###################################################################################
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/*.mk)
+###################################################################################
