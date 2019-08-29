@@ -167,5 +167,9 @@ camera.lowpower.record.enable=1
 #Expose aux camera for below packages
 camera.aux.packagelist=org.codeaurora.snapcam
 
+#Whitelisting the below packages
+persist.vendor.camera.privapp.list=org.codeaurora.snapcam
+persist.camera.privapp.list=org.codeaurora.snapcam
+
 #disable UBWC for camera
 persist.camera.preview.ubwc=0
