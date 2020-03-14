@@ -258,6 +258,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += android.hardware.keymaster@3.0-impl
 PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/system/vendor/lib/libril-qc-qmi-1.so
 
+# Target specific Netflix custom property
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.netflix.bsp_rev=Q660-13149-1
 
 ###################################################################################
 # This is the End of target.mk file.
